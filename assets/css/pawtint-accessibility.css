@@ -17,3 +17,53 @@
     outline:2px solid Highlight;
   }
 }
+
+
+/* Release prep — WCAG AA text contrast corrections */
+.category p,
+.trust-row,
+.copyright,
+.note,
+.calc-result {
+  color: #46564d;
+}
+.welcome p,
+.section-title p,
+.room p,
+.birdy-home p,
+.reward p,
+.notice,
+.house p {
+  color: #40545a;
+}
+.score,
+.footer,
+.game p {
+  color: #40545a;
+}
+.hint,
+.world-note,
+.card-note,
+.preview-top {
+  color: #40545a;
+}
+.hero p {
+  color: #40545a;
+}
+/* Preserve intentionally light text over dark hero panels. */
+.play-archive .hero p,
+body:has(.games) .hero p {
+  color: #fff0f4;
+}
+body:has(.tools-band) .tools-band > p {
+  color: #e3ebe5;
+}
+body:has(.tools-band) .tool-card p {
+  color: #4b4650;
+}
+body:has(.newsletter) .newsletter p {
+  color: #51442b;
+}
+body:has(.preview) .preview-top {
+  color: #34434a;
+}
