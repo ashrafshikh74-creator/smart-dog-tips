@@ -55,6 +55,9 @@
 body:has(.games) .hero p {
   color: #fff0f4;
 }
+body:has(.studio) .hero p {
+  color: #fff0f4;
+}
 body:has(.tools-band) .tools-band > p {
   color: #e3ebe5;
 }
