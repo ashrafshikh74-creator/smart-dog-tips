@@ -18,8 +18,7 @@
   }
 }
 
-
-/* Release prep — WCAG AA text contrast corrections */
+/* Release prep — WCAG AA supporting-text contrast corrections */
 .category p,
 .trust-row,
 .copyright,
@@ -50,11 +49,9 @@
 .hero p {
   color: #40545a;
 }
-/* Preserve intentionally light text over dark hero panels. */
+/* These two pages use dark, image-backed hero panels. Keep their hero copy light. */
 .play-archive .hero p,
-body:has(.games) .hero p {
-  color: #fff0f4;
-}
+body:has(.games) .hero p,
 body:has(.studio) .hero p {
   color: #fff0f4;
 }
@@ -69,4 +66,18 @@ body:has(.newsletter) .newsletter p {
 }
 body:has(.preview) .preview-top {
   color: #34434a;
+}
+
+/* Keep the injected language switcher clear of page navigation.
+   Reserve footer space so the fixed control cannot cover the final content. */
+button[data-pt-language] {
+  top: auto !important;
+  bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+  left: 16px !important;
+  right: auto !important;
+  z-index: 1000 !important;
+  max-width: calc(100vw - 32px);
+}
+body {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
 }
