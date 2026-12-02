@@ -151,7 +151,7 @@ Static source review of the 18 public HTML pages, sitemap, robots file, assets t
 - `assets/css/pawtint-accessibility.css`: corrected measured supporting-text contrast in homepage category cards, tool links, Pet Home room descriptions, and PawTint ID hero copy; preserved light text on dark image-backed hero panels; moved the injected language switcher to a safe fixed position and reserved footer space.
 - `play.html`: removed the invalid `aria-label` from the decorative progress track and marked it presentational.
 - `world.html`: replaced the complementary `aside` used for the character preview with a named section landmark.
-- Latest PR head: `6055d004ef4066074b50f36e98eb96effa135bb8`.
+- Latest accessibility code-fix commit: `6055d004ef4066074b50f36e98eb96effa135bb8`; subsequent audit documentation is included in the same PR.
 
 ### Automated checks
 - GitHub Actions PR preflight run `46800921956` completed successfully on the latest PR head.
@@ -185,3 +185,12 @@ Static source review of the 18 public HTML pages, sitemap, robots file, assets t
 - Production build/deployment of PR #6: NOT RUN; PR is not merged and no deployment was initiated.
 - Merge/publish/DNS: NOT performed.
 - Launch readiness: CONDITIONAL; do not approve production release until owner dependencies and candidate accessibility QA are closed.
+
+
+### Additional QA evidence — 2026-12-02
+- Latest PR head after audit documentation: `c03344c91f4d54f949878e82e855ac06caf3dca5`.
+- GitHub Actions run `46801487715` completed successfully on that exact head. The workflow's inline JavaScript syntax and 18-page static release validation jobs passed.
+- Live age calculator: selecting dog, entering 3 years and 0 months, and calculating displayed `29 سنة بشرية تقريبًا` with the dog-size explanatory text.
+- Live care checklist: toggling the water task persisted through reload in browser-local storage. The temporary checkbox state was then restored to unchecked.
+- Language-switcher verification did not complete: the isolated browser CDP session timed out during the interaction. Do not claim bilingual toggle runtime QA passed.
+- No production code was changed by browser tests; test values remained in isolated browser storage and were cleared/restored where applicable.
