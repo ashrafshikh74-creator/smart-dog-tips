@@ -136,3 +136,52 @@ Static source review of the 18 public HTML pages, sitemap, robots file, assets t
 - Interactive browser tests (click/keyboard, share API, print dialog, storage-denied mode, mobile visual layout, reduced-motion behavior): blocked until a safe executable preview of the development branch is available.
 - Public-domain check for `world.html`: failed as expected due to the documented branch/deployment mismatch.
 - No merge, publication, Pages settings change, or DNS change was performed.
+
+
+## Final release execution update — 2026-12-02
+
+### Repository and release baseline
+- Default branch is `main`, currently at `beb8e515122a31748fe9c2ecad75b524967712e7`.
+- PR #3 is closed and merged. The phase-one work is already integrated; do not replay or merge the old development branch.
+- `pawtint-phase1-affiliate-id` remains at `4ab8148ee2a5c7cd7156d6854d63b325a77e405e`, diverged from main (193 commits ahead / 12 behind; merge base `b8cb2b5589022733d7fac7694c73d672b4a1654f`). It is not a release candidate.
+- PR #6 is the only open PR. It is based directly on main, currently Draft, open, and mergeable. It contains the narrowly scoped accessibility fixes; no reviews or review threads are recorded.
+- Main and the development branch are not protected. Do not change branch protection as part of this release task.
+
+### Confirmed PR #6 changes
+- `assets/css/pawtint-accessibility.css`: corrected measured supporting-text contrast in homepage category cards, tool links, Pet Home room descriptions, and PawTint ID hero copy; preserved light text on dark image-backed hero panels; moved the injected language switcher to a safe fixed position and reserved footer space.
+- `play.html`: removed the invalid `aria-label` from the decorative progress track and marked it presentational.
+- `world.html`: replaced the complementary `aside` used for the character preview with a named section landmark.
+- Latest PR head: `6055d004ef4066074b50f36e98eb96effa135bb8`.
+
+### Automated checks
+- GitHub Actions PR preflight run `46800921956` completed successfully on the latest PR head.
+- Job steps passed: checkout, inline JavaScript syntax, and static release validation.
+- The static validator confirms all 18 public pages exist and have title, exactly one H1, non-empty meta description, canonical URL, local href/src/poster references, CNAME, robots.txt sitemap reference, and valid sitemap coverage.
+- This repository has no root `package.json`; there is no npm build/lint/test command to run. The site is a static HTML/CSS/JS project using GitHub Pages.
+- The preflight is not a browser end-to-end, accessibility, or production deployment test.
+
+### Live browser QA — production site (read-only)
+- The live homepage, `world.html`, `pet-home.html`, `play.html`, `pawtint-id.html`, `contact.html`, and `privacy.html` loaded in the isolated browser session.
+- Core journey passed: temporary character creation and preview; character details carried into Pet Home; garden mission generated; reward stayed at zero until the explicit completion action and then increased to one; quiz answer produced a correct result and score; character share produced the copy-success status.
+- PawTint ID passed temporary local save, reload/restore, and clear. The temporary `pawtint-id-v1` entry was removed; no persistent server data was changed.
+- Responsive checks on homepage, World, Pet Home, Play and PawTint ID at 320, 360, 390, 768 and 1365 CSS px found no horizontal document overflow. Homepage navigation links are hidden at mobile widths by the existing breakpoint; the initial overlap heuristic was a false positive caused by measuring hidden links with zero-sized boxes.
+- Live axe 4.12.1 baseline found serious contrast violations on homepage, Pet Home and PawTint ID, plus one prohibited ARIA attribute on Play. World, Contact and Privacy returned zero violations.
+- Applying the exact PR #6 CSS selectors and the two corresponding semantic HTML changes as temporary browser-only overrides reduced axe violations to zero on all five core pages. Gradient-backed elements remain in axe's incomplete/manual-review bucket. This is a simulation of the patch, not a fresh scan of the deployed PR branch; the PR branch has not been deployed.
+- Browser session tests used only temporary isolated browser data. No contact form/email was submitted.
+
+### Remaining release blockers / owner dependencies
+1. Verify that `hello@pawtint.store` is an active, monitored mailbox. The contact page still explicitly says the address is proposed and must be verified.
+2. Supply/confirm the legal owner or operator details required for the privacy notice and approve the final privacy wording. The current privacy page still contains a pre-launch note requesting this information and review.
+3. Run the final axe scan against the actual PR #6 preview or deployed candidate, plus manual keyboard, screen-reader and reduced-motion checks. The temporary CSS override scan is supporting evidence only.
+4. Complete the remaining age-calculator, care-checklist and bilingual-switcher checks; one browser interaction batch timed out before returning results.
+5. Recheck the production Pages deployment and all 18 public routes after an explicitly approved release deployment.
+
+### Release decision
+- Static PR preflight: PASS.
+- Main user journeys exercised on live production: PASS for character create/share, Pet Home mission gating, quiz scoring, and PawTint ID local save/restore/clear.
+- Responsive overflow: PASS at five widths on five core pages.
+- Axe baseline: FAIL on four live pages; simulated PR patch: zero violations on those pages, subject to final candidate scan/manual review.
+- Contact/privacy owner dependencies: OPEN.
+- Production build/deployment of PR #6: NOT RUN; PR is not merged and no deployment was initiated.
+- Merge/publish/DNS: NOT performed.
+- Launch readiness: CONDITIONAL; do not approve production release until owner dependencies and candidate accessibility QA are closed.
