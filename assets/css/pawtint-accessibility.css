@@ -61,6 +61,9 @@ body:has(.tools-band) .tools-band > p {
 body:has(.tools-band) .tool-card p {
   color: #4b4650;
 }
+body:has(.tools-band) .tool-card a {
+  color: #46564d;
+}
 body:has(.newsletter) .newsletter p {
   color: #51442b;
 }
