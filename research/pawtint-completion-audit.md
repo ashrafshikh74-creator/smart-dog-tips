@@ -194,3 +194,13 @@ Static source review of the 18 public HTML pages, sitemap, robots file, assets t
 - Live care checklist: toggling the water task persisted through reload in browser-local storage. The temporary checkbox state was then restored to unchecked.
 - Language-switcher verification did not complete: the isolated browser CDP session timed out during the interaction. Do not claim bilingual toggle runtime QA passed.
 - No production code was changed by browser tests; test values remained in isolated browser storage and were cleared/restored where applicable.
+
+
+## Execution update — 2026-12-05
+
+### Owner-confirmed contact setup
+- The owner confirmed that `hello@pawtint.store` has been configured as a forwarding address and that a test message reached the destination Gmail inbox.
+- The test message was classified as Spam. Treat this as a deliverability/inbox-monitoring follow-up, not as an unconfigured-address blocker.
+- Updated `contact.html` on this release-preparation branch to remove the obsolete statement that the address is only proposed and must be created. The page now retains a privacy reminder not to email passwords, financial details or sensitive medical information.
+- The privacy page still requires the owner's public/legal operator name and final approval. Do not invent a legal name.
+- No production deployment, merge to `main`, or DNS change was performed.
