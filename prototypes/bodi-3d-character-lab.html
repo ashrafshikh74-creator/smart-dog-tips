@@ -76,7 +76,7 @@
     <div class="foot"><strong>Prototype note:</strong> This is a procedural 3D study built from Three.js geometry, not a finished production rig or a converted GLB asset. It is isolated from all live PawTint pages and loads Three.js from a CDN.</div>
   </main>
   <script type="module">
-    const stage = document.querySelector('#stage');
+    let THREE;\n    const stage = document.querySelector('#stage');
     const engineStatus = document.querySelector('#engine-status');
     const stateTitle = document.querySelector('#state-title');
     const stateCopy = document.querySelector('#state-copy');
@@ -208,7 +208,7 @@
     }
 
     try {
-      const THREE = await import('three');
+      THREE = await import('three');
       const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
       scene=new THREE.Scene();scene.background=new THREE.Color('#f7edf4');
       camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(3.5,2.55,6.4);
