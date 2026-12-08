@@ -1,0 +1,44 @@
+name: Bodi 3D Preview QA
+
+on:
+  push:
+    branches:
+      - experiment/bodi-3d-character-lab
+    paths:
+      - 'prototypes/bodi-3d-character-lab.html'
+      - 'scripts/qa/bodi-3d-preview.mjs'
+      - '.github/workflows/bodi-3d-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start static preview server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/pawtint-preview.log 2>&1 &
+          echo $! > /tmp/pawtint-preview.pid
+      - name: Run browser QA
+        run: node scripts/qa/bodi-3d-preview.mjs
+      - name: Upload preview screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bodi-3d-preview
+          path: bodi-3d-preview.png
+          if-no-files-found: ignore
+          retention-days: 7
