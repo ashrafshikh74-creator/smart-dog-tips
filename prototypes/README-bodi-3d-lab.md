@@ -4,30 +4,30 @@ An isolated browser prototype for PawTint World.
 
 ## Preview
 
-Open `bodi-3d-character-lab.html` from this branch using GitHub Pages preview or a local static HTTP server. The page imports Three.js 0.170.0 and OrbitControls from jsDelivr, so an internet connection is required.
+Open the HTML file through the branch preview link in the project notes or serve this folder with a local static HTTP server. The page imports Three.js 0.170.0 and OrbitControls from jsDelivr, so internet access and WebGL are required.
 
-## Included
+## Improvements in this pass
 
-- Procedural cartoon puppy inspired by PawTint's existing Bodi SVG mascot.
-- Four interactive motion states: Idle, Walk, Run and Jump.
-- Orbit camera controls, zoom, auto-rotate toggle and camera reset.
-- Responsive layout and reduced-motion option; also detects the operating-system preference.
-- No changes to existing production pages, assets, package dependencies or deployment configuration.
+- Refined the golden puppy silhouette, face, floppy ears, blue explorer cap, blue vest and gold medallion to better echo the original Bodi SVG.
+- Added separate eye group for blinking, articulated leg pivots, tail and ear follow-through.
+- Added four selectable states: Idle, Walk, Run and Jump.
+- Added camera orbit/zoom, auto-rotate, reset camera and reduced-motion support.
+- Added safer resize handling and a visible renderer fallback message.
+- Kept all changes isolated from production pages and deployment configuration.
 
 ## Important limitations
 
-- This is a geometry-based visual prototype, not a production-ready skinned character or a GLB conversion.
-- Motion is driven by grouped mesh transforms. A production pass should replace or augment this with a proper rig, reviewed animation clips and optimized GLB assets.
-- The model is intentionally self-contained so the concept can be reviewed before creating or commissioning final 3D assets.
-- Three.js is loaded from a CDN; the preview will show a fallback message if WebGL or the CDN is unavailable.
+- This remains a procedural Three.js geometry prototype, not a production skinned rig or a GLB conversion.
+- Motion is driven by grouped mesh transforms. A production pass should use a reviewed rig and optimized GLB animation clips.
+- The preview loads Three.js from a CDN and requires a WebGL-capable browser.
 
 ## Review checklist
 
 - Compare Bodi's silhouette, palette, cap, face and proportions with `assets/characters/bodi.svg`.
-- Check the preview at desktop and mobile widths.
-- Try all four motion states, camera drag/zoom and reduced motion.
-- Confirm that no production page or live deployment is affected.
+- Check desktop and mobile widths.
+- Try all motion states, camera drag/zoom and reduced motion.
+- Confirm no production page or live deployment is affected.
 
 ## License and provenance
 
-The prototype code is authored for PawTint. Three.js is imported at runtime under its upstream MIT license. No third-party character model or texture is bundled.
+Prototype code is authored for PawTint. Three.js is imported at runtime under its upstream MIT license. No third-party character model or texture is bundled.
