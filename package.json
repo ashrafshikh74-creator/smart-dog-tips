@@ -1,0 +1,16 @@
+{
+  "name": "pawtint-world-qa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Isolated quality assurance tooling for the PawTint static website",
+  "scripts": {
+    "test": "playwright test",
+    "test:qa": "playwright test",
+    "lhci": "lhci autorun"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@lhci/cli": "0.15.1",
+    "@playwright/test": "1.57.0"
+  }
+}
