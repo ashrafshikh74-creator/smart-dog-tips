@@ -1,0 +1,43 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://127.0.0.1:4174/",
+        "http://127.0.0.1:4174/about.html",
+        "http://127.0.0.1:4174/affiliate-disclosure.html",
+        "http://127.0.0.1:4174/age-calculator.html",
+        "http://127.0.0.1:4174/care.html",
+        "http://127.0.0.1:4174/cat-enrichment.html",
+        "http://127.0.0.1:4174/cats.html",
+        "http://127.0.0.1:4174/contact.html",
+        "http://127.0.0.1:4174/disclaimer.html",
+        "http://127.0.0.1:4174/dog-training.html",
+        "http://127.0.0.1:4174/dogs.html",
+        "http://127.0.0.1:4174/nutrition.html",
+        "http://127.0.0.1:4174/pawtint-id.html",
+        "http://127.0.0.1:4174/pet-home.html",
+        "http://127.0.0.1:4174/play.html",
+        "http://127.0.0.1:4174/privacy.html",
+        "http://127.0.0.1:4174/products.html",
+        "http://127.0.0.1:4174/world.html"
+      ],
+      "numberOfRuns": 1,
+      "startServerCommand": "python3 -m http.server 4174 --bind 127.0.0.1",
+      "startServerReadyPattern": "Serving HTTP",
+      "startServerReadyTimeout": 30000
+    },
+    "assert": {
+      "preset": "lighthouse:recommended",
+      "assertions": {
+        "categories:performance": ["warn", { "minScore": 0.45 }],
+        "categories:accessibility": ["warn", { "minScore": 0.75 }],
+        "categories:best-practices": ["warn", { "minScore": 0.75 }],
+        "categories:seo": ["warn", { "minScore": 0.75 }]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "./.lighthouseci"
+    }
+  }
+}
