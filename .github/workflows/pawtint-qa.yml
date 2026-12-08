@@ -1,0 +1,89 @@
+name: PawTint QA
+
+on:
+  push:
+    branches:
+      - qa/tooling-baseline
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "**.html"
+      - "assets/**"
+      - "tests/**"
+      - "package.json"
+      - "playwright.config.cjs"
+      - "lighthouserc.json"
+      - ".github/workflows/pawtint-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pawtint-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-and-accessibility:
+    name: Browser smoke tests and accessibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install QA dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser and axe-core tests
+        run: npm test
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pawtint-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  lighthouse:
+    name: Lighthouse performance and SEO baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install QA dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run Lighthouse CI against local static site
+        run: npm run lhci
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pawtint-lighthouse-report
+          path: .lighthouseci/
+          if-no-files-found: ignore
+          retention-days: 14
