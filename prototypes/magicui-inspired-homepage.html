@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8f7">
+<title>PawTint — Magic UI Inspired Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#342c3c;--muted:#756b7c;--cream:#fff8f7;--paper:#fffdfd;--green:#526b5d;--coral:#e98c9d;--yellow:#f5d58c;--lilac:#eee7f7;--line:#eee3e8;--shadow:0 18px 50px rgba(100,65,91,.10);--radius:26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Tajawal",sans-serif;line-height:1.7}.container{width:min(1120px,calc(100% - 36px));margin:auto}
+header{padding:20px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:25px;font-weight:800;direction:ltr}.brand span{display:inline-grid;place-items:center;background:var(--green);color:#fff;width:40px;height:40px;border-radius:14px;margin-inline-end:8px}.links{display:flex;gap:24px;color:var(--green);font-weight:700}.pill,.button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:11px 20px;background:var(--green);color:white;text-decoration:none;font-weight:800}
+.hero{padding:42px 0 70px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:#eaf2e8;color:var(--green);font-weight:800}h1{font-size:clamp(40px,6vw,66px);line-height:1.12;margin:18px 0}h1 em{font-style:normal;color:#e57d64}.lead{font-size:19px;color:var(--muted);max-width:560px}.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px}.secondary{color:var(--green);font-weight:800;text-decoration:none;border-bottom:1px solid #a8c3ae}
+.hero-art{min-height:350px;border-radius:42px;background:linear-gradient(135deg,#eaf2e8,#eee7f7 60%,#ffe9e3);position:relative;display:grid;place-items:center;overflow:hidden}.paw{font-size:140px;filter:drop-shadow(0 16px 18px #8d779044);animation:float 5s ease-in-out infinite}.bubble{position:absolute;border-radius:50%;background:#fff9;backdrop-filter:blur(8px);box-shadow:var(--shadow);padding:13px 18px;font-weight:800}.bubble.one{top:28px;right:24px}.bubble.two{bottom:28px;left:22px}@keyframes float{50%{transform:translateY(-13px) rotate(-5deg)}}
+.section{padding:54px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}.section-head h2{font-size:32px;margin:0}.section-head p{margin:0;color:var(--muted)}
+.bento{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:repeat(2,minmax(190px,auto));gap:16px}.tile{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);padding:25px;background:var(--paper);box-shadow:var(--shadow)}.tile h3{font-size:23px;margin:0 0 8px}.tile p{color:var(--muted);max-width:440px;margin:0}.tile.large{grid-row:span 2;background:linear-gradient(145deg,#eaf2e8,#fffdfd 70%)}.tile.lilac{background:linear-gradient(145deg,#eee7f7,#fffdfd)}.tile.coral{background:linear-gradient(145deg,#ffe8e7,#fffdfd)}
+.tile-icon{font-size:42px;margin-bottom:12px}.beam{isolation:isolate}.beam:before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--angle,0deg),transparent 0 68%,#e98c9d 78%,#f5d58c 84%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes spin{to{--angle:360deg}}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.stat{background:#fff9;border:1px solid var(--line);border-radius:18px;padding:12px 17px;min-width:120px}.stat strong{display:block;font-size:26px;color:var(--green);font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--muted)}
+footer{padding:30px 0 46px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:760px){.links{display:none}.hero-grid,.bento{grid-template-columns:1fr}.tile.large{grid-row:auto}.hero{padding-top:24px}.hero-art{min-height:260px}.section-head{display:block}.section-head p{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="brand"><span>🐾</span>PawTint</div><nav class="links" aria-label="التنقل الرئيسي"><a href="#world">العالم</a><a href="#care">الرعاية</a><a href="#play">العب</a></nav><a class="pill" href="#world">اكتشف العالم</a></div></header>
+<main>
+<section class="hero"><div class="container hero-grid"><div><span class="eyebrow">مساحة ألطف لكل حيوان أليف</span><h1>كل لحظة مع صديقك تستحق <em>الاحتفال</em></h1><p class="lead">اكتشف ألعابًا وأنشطة وأدوات رعاية تساعدك على صنع يوم أجمل لقطتك أو كلبك.</p><div class="actions"><a class="button" href="#world">ابدأ الاستكشاف ←</a><a class="secondary" href="#care">تعرّف على PawTint</a></div></div><div class="hero-art" aria-label="رسم زخرفي لمخلب"><span class="paw" aria-hidden="true">🐾</span><span class="bubble one">عالم مليء بالمرح ✨</span><span class="bubble two">مصمم بحب 💚</span></div></div></section>
+<section class="section" id="world"><div class="container"><div class="section-head"><h2>عالم PawTint</h2><p>كل ما تحتاجه في مكان واحد</p></div><div class="bento">
+<article class="tile large beam" id="play"><div class="tile-icon">🎮</div><h3>العب واكتشف</h3><p>تحديات خفيفة وأنشطة تفاعلية تضيف لحظات من المرح إلى يومك مع حيوانك الأليف.</p><div class="stats"><div class="stat"><strong data-count="12">0</strong><span>فكرة نشاط</span></div><div class="stat"><strong data-count="4">0</strong><span>طرق للاستكشاف</span></div></div></article>
+<article class="tile lilac" id="care"><div class="tile-icon">🏡</div><h3>Pet Home</h3><p>نظّم الرعاية اليومية وتابع العادات والمهام المهمة بسهولة.</p></article>
+<article class="tile coral"><div class="tile-icon">🪪</div><h3>PawTint ID</h3><p>ملف لطيف لشخصية صديقك ومعلوماته الأساسية.</p></article>
+</div></div></section>
+</main><footer><div class="container">PawTint World · Prototype تجريبي مستوحى من أنماط الحركة والبطاقات في Magic UI، دون إضافة اعتماد React جديد.</div></footer>
+<script>
+document.querySelectorAll("[data-count]").forEach((node)=>{const target=Number(node.dataset.count);const start=performance.now();const duration=850;const tick=(now)=>{const progress=Math.min((now-start)/duration,1);node.textContent=String(Math.round(target*(1-Math.pow(1-progress,3))));if(progress<1)requestAnimationFrame(tick)};if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(tick);else node.textContent=String(target)});
+</script>
+</body></html>
