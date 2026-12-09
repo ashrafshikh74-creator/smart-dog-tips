@@ -14,6 +14,7 @@ Open the HTML file through the branch preview link in the project notes or serve
 - Pauses the render loop while the page is hidden to avoid unnecessary background GPU work.
 - Built a four-leg articulated mesh hierarchy with hip, knee and ankle pivots; walk/run gaits animate the joint chain with lift and follow-through.
 - Added browser-test instrumentation so QA verifies four valid leg chains and actual pivot movement, not only button state changes.
+- Added in-browser binary GLB export with named `Idle`, `Walk`, `Run` and `Jump` animation clips; Playwright verifies the download is a valid non-empty GLB container.
 - Added separate eye group for blinking, tail and ear follow-through.
 - Added four selectable states: Idle, Walk, Run and Jump.
 - Added camera orbit/zoom, auto-rotate, reset camera and reduced-motion support.
@@ -22,7 +23,7 @@ Open the HTML file through the branch preview link in the project notes or serve
 
 ## Important limitations
 
-- This now has a procedural articulated mesh hierarchy, but it is still not a production skinned rig or a GLB asset. A true exportable character still needs a modeled mesh, skin weights, a formal skeleton and authored animation clips.
+- The exported GLB contains separate articulated mesh nodes and animation clips. It is not yet a single skinned mesh with production skin weights; that remains a separate modeling/rigging quality pass.
 - Motion is driven by grouped mesh transforms. A production pass should use a reviewed rig and optimized GLB animation clips.
 - The preview loads Three.js from a CDN and requires a WebGL-capable browser.
 
