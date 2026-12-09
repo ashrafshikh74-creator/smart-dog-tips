@@ -14,7 +14,7 @@ Open the HTML file through the branch preview link in the project notes or serve
 - Pauses the render loop while the page is hidden to avoid unnecessary background GPU work.
 - Built a four-leg articulated mesh hierarchy with hip, knee and ankle pivots; walk/run gaits animate the joint chain with lift and follow-through.
 - Added browser-test instrumentation so QA verifies four valid leg chains and actual pivot movement, not only button state changes.
-- Added in-browser binary GLB export with named `Idle`, `Walk`, `Run` and `Jump` animation clips; Playwright verifies the download is a valid non-empty GLB container.
+- Added in-browser binary GLB export with named `Idle`, `Walk`, `Run` and `Jump` animation clips; Playwright verifies the download is a valid non-empty GLB container and preserves it as a CI artifact alongside desktop/mobile screenshots.
 - Added separate eye group for blinking, tail and ear follow-through.
 - Added four selectable states: Idle, Walk, Run and Jump.
 - Added camera orbit/zoom, auto-rotate, reset camera and reduced-motion support.
