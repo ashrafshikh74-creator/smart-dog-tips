@@ -49,6 +49,7 @@ try {
   const glbPath = await glbDownload.path();
   assert.ok(glbPath, 'GLB download should be available to the test');
   const glbBytes = await readFile(glbPath);
+  await glbDownload.saveAs('bodi-animated-rig.glb');
   assert.ok(glbBytes.length > 1024, 'GLB should contain a non-trivial 3D scene');
   assert.equal(glbBytes.toString('utf8', 0, 4), 'glTF', 'Export should use the binary glTF container');
   assert.match(await page.locator('#export-status').textContent(), /exported/i, 'Export status should confirm completion');
