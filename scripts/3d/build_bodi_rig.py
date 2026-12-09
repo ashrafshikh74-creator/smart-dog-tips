@@ -158,6 +158,10 @@ bpy.context.view_layer.objects.active = parts[0]
 bpy.ops.object.join()
 mesh = bpy.context.object
 mesh.name = "Bodi_SkinnedMesh"
+# Apply the active primitive's original object offset so mesh vertices and
+# armature bone coordinates share the same character-space origin.
+mesh.location = (0, 0, 0)
+bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
 for obj in [mesh]:
     for group in list(obj.vertex_groups):
         obj.vertex_groups.remove(group)
