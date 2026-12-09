@@ -46,5 +46,6 @@ jobs:
           path: |
             bodi-3d-preview-desktop.png
             bodi-3d-preview-mobile.png
+            bodi-animated-rig.glb
           if-no-files-found: ignore
           retention-days: 7
