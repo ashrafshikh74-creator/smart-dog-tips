@@ -119,13 +119,23 @@
       ellipsoid(body,'vest-pocket','#42a8ef',[.28,-.2,.425],[.12,.13,.035]);
       ellipsoid(body,'vest-pocket-button','#f5d28b',[.28,-.13,.46],[.025,.025,.014],.4);
       ellipsoid(body,'gold-medallion','#f2c45e',[0,-.31,.465],[.105,.105,.035],.38);
-      const legDefs=[[-.35,-.43,.25],[-.35,-.43,-.25],[.35,-.43,.25],[.35,-.43,-.25]];
-      legs=legDefs.map((p,i)=>{
-        const pivot=new THREE.Group();pivot.name='leg-pivot-'+i;pivot.position.set(...p);body.add(pivot);
-        capsule(pivot,'lower-leg-'+i,'#c9823b',.105,.25,[0,-.15,0]);
-        ellipsoid(pivot,'paw-'+i,'#f4d29c',[0,-.31,.055],[.15,.095,.16]);
-        ellipsoid(pivot,'paw-pad-'+i,'#d99a67',[0,-.365,.158],[.075,.025,.018],.95);
-        return pivot;
+      const legDefs=[
+        {x:-.35,z:.25,front:true,phase:0},
+        {x:-.35,z:-.25,front:true,phase:Math.PI},
+        {x:.35,z:.25,front:false,phase:Math.PI},
+        {x:.35,z:-.25,front:false,phase:0}
+      ];
+      legs=legDefs.map((definition,i)=>{
+        const hip=new THREE.Group();hip.name='hip-pivot-'+i;hip.position.set(definition.x,-.43,definition.z);body.add(hip);
+        ellipsoid(hip,'hip-joint-'+i,'#d99243',[0,0,0],[.145,.15,.14]);
+        capsule(hip,'upper-leg-'+i,'#d99243',.105,.19,[0,-.13,0]);
+        const knee=new THREE.Group();knee.name='knee-pivot-'+i;knee.position.set(0,-.28,0);hip.add(knee);
+        ellipsoid(knee,'knee-joint-'+i,'#c9823b',[0,0,0],[.105,.105,.105]);
+        capsule(knee,'lower-leg-'+i,'#c9823b',.09,.17,[0,-.12,0]);
+        const foot=new THREE.Group();foot.name='ankle-pivot-'+i;foot.position.set(0,-.245,.025);knee.add(foot);
+        ellipsoid(foot,'paw-'+i,'#f4d29c',[0,-.035,.055],[.15,.095,.16]);
+        ellipsoid(foot,'paw-pad-'+i,'#d99a67',[0,-.09,.158],[.075,.025,.018],.95);
+        return {...definition,hip,knee,foot};
       });
       head=new THREE.Group();head.name='head';head.position.set(0,.68,.12);body.add(head);
       ellipsoid(head,'head-golden','#f4b85e',[0,0,0],[.69,.65,.55]);
@@ -178,18 +188,29 @@
     }
     function animateMotion(dt){
       const t=elapsed,reduced=reducedToggle.checked;
-      const phase=motion==='run'?t*13:motion==='walk'?t*7:0;
-      const gait=motion==='idle'||reduced?0:Math.sin(phase);
-      const stride=motion==='run'?.62:.4;
-      const bob=motion==='idle'?Math.sin(t*2.2)*.022:Math.abs(Math.sin(phase*2))*(motion==='run'?.1:.055);
+      const active=motion==='run'||motion==='walk';
+      const speed=motion==='run'?11.5:motion==='walk'?6.5:0;
+      const stride=motion==='run'?.68:.43;
+      const phase=t*speed;
+      const gait=active&&!reduced?Math.sin(phase):0;
+      const bob=motion==='idle'?Math.sin(t*2.2)*.022:active?Math.abs(Math.sin(phase*2))*(motion==='run'?.085:.035):0;
       body.position.y=1.08+(reduced?0:bob);
-      body.rotation.z=reduced?0:(motion==='walk'?Math.sin(phase)*.022:motion==='run'?Math.sin(phase)*.04:Math.sin(t*1.1)*.007);
-      legs.forEach((leg,i)=>{const sign=(i===0||i===3)?1:-1;leg.rotation.x=reduced?0:gait*stride*sign;});
-      tail.rotation.x=reduced?0:Math.sin(t*3.2)*.14;
+      body.rotation.z=reduced?0:active?(motion==='run'?-.055:-.025)+Math.sin(phase)*.012:Math.sin(t*1.1)*.007;
+      body.rotation.x=reduced?0:active?(motion==='run'?.035:.015):0;
+      legs.forEach(leg=>{
+        const swing=gait*stride*(leg.front?1:-1)*(leg.phase===0?1:-1);
+        const lift=Math.max(0,Math.sin(phase+leg.phase))*(motion==='run'?.22:.11);
+        leg.hip.rotation.x=swing;
+        leg.knee.rotation.x=reduced?0:Math.max(0,-Math.sin(phase+leg.phase))*(motion==='run'?.9:.55);
+        leg.foot.rotation.x=reduced?0:-leg.knee.rotation.x*.45+lift*.25;
+        if(reduced){leg.hip.rotation.x=0;leg.knee.rotation.x=0;leg.foot.rotation.x=0;}
+      });
+      tail.rotation.x=reduced?0:Math.sin(t*(active?5:3.2))*(active?.22:.14);
       tail.rotation.y=reduced?0:Math.sin(t*2.4)*.07;
-      leftEar.rotation.z=reduced?0:Math.sin(t*2.8)*.035;
-      rightEar.rotation.z=reduced?0:-Math.sin(t*2.8)*.035;
-      head.rotation.z=reduced?0:Math.sin(t*1.4)*.012;
+      leftEar.rotation.z=reduced?0:Math.sin(t*(active?8:2.8))*(active?.12:.035);
+      rightEar.rotation.z=reduced?0:-Math.sin(t*(active?8:2.8))*(active?.12:.035);
+      head.rotation.z=reduced?0:Math.sin(t*(active?3:1.4))*(active?.025:.012);
+      head.rotation.x=reduced?0:active?Math.sin(phase)*.025:Math.sin(t*.8)*.012;
       eyeGroup.scale.y=reduced?1:(Math.sin(t*1.7)>0.995?.12:1);
       if(motion==='jump'&&!reduced){
         const q=clamp((t-jumpStarted)/1.25,0,1);
@@ -240,6 +261,12 @@
         if(document.hidden){cancelAnimationFrame(rafId);clock.stop();}
         else{clock.start();frame();}
       });
+      window.__bodiMotionDebug=()=>({
+        motion,
+        bodyY:body.position.y,
+        legs:legs.map(leg=>({hip:leg.hip.rotation.x,knee:leg.knee.rotation.x,foot:leg.foot.rotation.x}))
+      });
+      engineStatus.dataset.rig='articulated-mesh-hierarchy';
       frame();engineStatus.textContent='Three.js · Ready';
     }catch(error){
       console.error('PawTint Bodi 3D lab failed to initialize:',error);
