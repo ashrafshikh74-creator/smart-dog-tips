@@ -116,12 +116,15 @@
       ellipsoid(body,'explorer-vest','#2587cf',[0,-.27,.27],[.47,.3,.19]);
       ellipsoid(body,'vest-side-left','#1d6fb1',[-.34,-.29,.25],[.13,.25,.12]);
       ellipsoid(body,'vest-side-right','#1d6fb1',[.34,-.29,.25],[.13,.25,.12]);
+      ellipsoid(body,'vest-pocket','#42a8ef',[.28,-.2,.425],[.12,.13,.035]);
+      ellipsoid(body,'vest-pocket-button','#f5d28b',[.28,-.13,.46],[.025,.025,.014],.4);
       ellipsoid(body,'gold-medallion','#f2c45e',[0,-.31,.465],[.105,.105,.035],.38);
       const legDefs=[[-.35,-.43,.25],[-.35,-.43,-.25],[.35,-.43,.25],[.35,-.43,-.25]];
       legs=legDefs.map((p,i)=>{
         const pivot=new THREE.Group();pivot.name='leg-pivot-'+i;pivot.position.set(...p);body.add(pivot);
         capsule(pivot,'lower-leg-'+i,'#c9823b',.105,.25,[0,-.15,0]);
         ellipsoid(pivot,'paw-'+i,'#f4d29c',[0,-.31,.055],[.15,.095,.16]);
+        ellipsoid(pivot,'paw-pad-'+i,'#d99a67',[0,-.365,.158],[.075,.025,.018],.95);
         return pivot;
       });
       head=new THREE.Group();head.name='head';head.position.set(0,.68,.12);body.add(head);
@@ -140,10 +143,27 @@
         const brow=new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(x-.1,.32,.48),new THREE.Vector3(x,.37,.51),new THREE.Vector3(x+.1,.32,.48)),12,.018,7,false),mat('#8b4a25'));
         eyeGroup.add(brow);
       }
-      leftEar=new THREE.Group();leftEar.position.set(-.59,.16,0);head.add(leftEar);
-      ellipsoid(leftEar,'left-ear','#a95e2d',[-.06,-.22,-.015],[.17,.32,.12]).rotation.z=-.4;
-      rightEar=new THREE.Group();rightEar.position.set(.59,.16,0);head.add(rightEar);
-      ellipsoid(rightEar,'right-ear','#a95e2d',[.06,-.22,-.015],[.17,.32,.12]).rotation.z=.4;
+      function floppyEar(parent,name,side){
+        const ear=new THREE.Group();ear.name=name;ear.position.set(side*.58,.13,-.025);ear.rotation.z=-side*.22;parent.add(ear);
+        const shape=new THREE.Shape();
+        shape.moveTo(0,.22);
+        shape.bezierCurveTo(side*.23,.31,side*.39,.08,side*.34,-.23);
+        shape.bezierCurveTo(side*.31,-.49,side*.13,-.61,side*.015,-.48);
+        shape.bezierCurveTo(-side*.12,-.31,-side*.13,-.03,0,.22);
+        const geometry=new THREE.ExtrudeGeometry(shape,{depth:.09,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.025,bevelThickness:.025,curveSegments:16});
+        geometry.translate(0,0,-.045);
+        const outer=new THREE.Mesh(geometry,mat('#a95e2d',.9));outer.name=name+'-outer';outer.castShadow=true;outer.receiveShadow=true;ear.add(outer);
+        const innerShape=new THREE.Shape();
+        innerShape.moveTo(0,.11);
+        innerShape.bezierCurveTo(side*.13,.17,side*.25,.02,side*.23,-.2);
+        innerShape.bezierCurveTo(side*.21,-.37,side*.11,-.45,side*.035,-.37);
+        innerShape.bezierCurveTo(-side*.055,-.23,-side*.07,-.02,0,.11);
+        const inner=new THREE.Mesh(new THREE.ShapeGeometry(innerShape,16),mat('#d58b54',.95));
+        inner.position.z=.052;inner.name=name+'-inner';ear.add(inner);
+        return ear;
+      }
+      leftEar=floppyEar(head,'left-ear',-1);
+      rightEar=floppyEar(head,'right-ear',1);
       // Explorer cap: crown, curved-looking brim, band and a small front badge.
       ellipsoid(head,'cap-crown','#2587cf',[0,.49,-.025],[.55,.19,.43]);
       ellipsoid(head,'cap-brim','#174e9a',[0,.405,.32],[.49,.05,.24]);
@@ -194,6 +214,8 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
       renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+      renderer.domElement.setAttribute('role','img');
+      renderer.domElement.setAttribute('aria-label','Interactive three-dimensional model of Bodi, the golden explorer puppy');
       stage.prepend(renderer.domElement);
       controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.38,0);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=3.7;controls.maxDistance=9;controls.maxPolarAngle=Math.PI*.48;controls.autoRotate=false;controls.autoRotateSpeed=.65;
       scene.add(new THREE.HemisphereLight('#fff8ee','#a98a9a',2));
@@ -207,7 +229,17 @@
       document.querySelector('#reset-camera').addEventListener('click',()=>{camera.position.set(3.5,2.55,6.4);controls.target.set(0,1.38,0);controls.update();});
       autoRotateToggle.addEventListener('change',()=>{controls.autoRotate=autoRotateToggle.checked&&!reducedToggle.checked;});
       const clock=new THREE.Clock();
-      function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;animateMotion(dt);controls.update();renderer.render(scene,camera);}
+      let rafId=0;
+      function frame(){
+        rafId=requestAnimationFrame(frame);
+        if(document.hidden)return;
+        const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;
+        animateMotion(dt);controls.update();renderer.render(scene,camera);
+      }
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden){cancelAnimationFrame(rafId);clock.stop();}
+        else{clock.start();frame();}
+      });
       frame();engineStatus.textContent='Three.js · Ready';
     }catch(error){
       console.error('PawTint Bodi 3D lab failed to initialize:',error);
