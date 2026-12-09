@@ -12,7 +12,9 @@ Open the HTML file through the branch preview link in the project notes or serve
 - Replaced oval ear placeholders with beveled, sculpted floppy-ear meshes and inner-ear details.
 - Added vest pocket details and paw pads, plus a descriptive accessible label for the WebGL canvas.
 - Pauses the render loop while the page is hidden to avoid unnecessary background GPU work.
-- Added separate eye group for blinking, articulated leg pivots, tail and ear follow-through.
+- Built a four-leg articulated mesh hierarchy with hip, knee and ankle pivots; walk/run gaits animate the joint chain with lift and follow-through.
+- Added browser-test instrumentation so QA verifies four valid leg chains and actual pivot movement, not only button state changes.
+- Added separate eye group for blinking, tail and ear follow-through.
 - Added four selectable states: Idle, Walk, Run and Jump.
 - Added camera orbit/zoom, auto-rotate, reset camera and reduced-motion support.
 - Added safer resize handling and a visible renderer fallback message.
@@ -20,7 +22,7 @@ Open the HTML file through the branch preview link in the project notes or serve
 
 ## Important limitations
 
-- This remains a procedural Three.js geometry prototype, not a production skinned rig or a GLB conversion.
+- This now has a procedural articulated mesh hierarchy, but it is still not a production skinned rig or a GLB asset. A true exportable character still needs a modeled mesh, skin weights, a formal skeleton and authored animation clips.
 - Motion is driven by grouped mesh transforms. A production pass should use a reviewed rig and optimized GLB animation clips.
 - The preview loads Three.js from a CDN and requires a WebGL-capable browser.
 
