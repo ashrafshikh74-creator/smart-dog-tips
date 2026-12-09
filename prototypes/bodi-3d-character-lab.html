@@ -36,6 +36,9 @@
     .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
     .toggle-row input{width:18px;height:18px;accent-color:var(--plum)}
     .camera{padding:10px 12px}
+    .export{border:0;background:#725b7b;color:#fff;border-radius:14px;padding:12px 14px;font-weight:850;cursor:pointer}
+    .export:disabled{opacity:.55;cursor:wait}
+    .export-status{min-height:20px;color:var(--muted);font-size:12px}
     .foot{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#fff9;color:var(--muted);font-size:13px}
     .foot strong{color:var(--ink)}
     .error{position:absolute;inset:20px;display:grid;place-items:center;text-align:center;color:var(--ink);padding:20px}
@@ -70,12 +73,14 @@
         <label class="toggle-row"><span>Auto camera rotation</span><input id="auto-rotate" type="checkbox"></label>
         <label class="toggle-row"><span>Reduced motion</span><input id="reduced-motion" type="checkbox"></label>
         <button class="camera" id="reset-camera" type="button">Reset camera view</button>
+        <button class="export" id="export-glb" type="button">Export animated GLB</button>
+        <div class="export-status" id="export-status" role="status" aria-live="polite">Export includes named articulated joints and four animation clips.</div>
       </aside>
     </section>
-    <div class="foot"><strong>Prototype note:</strong> This is a procedural Three.js character study, not a final skinned rig or GLB asset. It is isolated from production pages and loads Three.js from a CDN.</div>
+    <div class="foot"><strong>Prototype note:</strong> The export is an animated node-based GLB with articulated joints and four clips. It is not yet a skinned character mesh with production skin weights. This lab is isolated from production pages and loads Three.js from a CDN.</div>
   </main>
   <script type="module">
-    let THREE;
+    let THREE,GLTFExporter;
     const stage=document.querySelector('#stage');
     const engineStatus=document.querySelector('#engine-status');
     const stateTitle=document.querySelector('#state-title');
@@ -109,7 +114,7 @@
     }
     function buildMascot(){
       mascot=new THREE.Group();mascot.name='Bodi';
-      body=new THREE.Group();body.position.y=1.08;mascot.add(body);
+      body=new THREE.Group();body.name='body';body.position.y=1.08;mascot.add(body);
       ellipsoid(body,'torso-golden','#e9a64d',[0,0,0],[.57,.68,.43]);
       ellipsoid(body,'chest-cream','#fff0d8',[0,-.12,.36],[.36,.43,.12]);
       // Explorer vest and badge echo the blue garment and gold medallion in Bodi's SVG.
@@ -186,6 +191,51 @@
       shadow.rotation.x=-Math.PI/2;shadow.position.y=.012;shadow.scale.set(1.15,.55,1);mascot.add(shadow);
       scene.add(mascot);
     }
+    function createExportClips(){
+      const clips=[];
+      const makeVectorTrack=(node,path,times,values)=>new THREE.VectorKeyframeTrack(node+'.'+path,times,values);
+      const gaitClip=(name,cycle,amplitude,kneeAmplitude,bob)=>{
+        const tracks=[],times=[0,.25,.5,.75,1].map(q=>q*cycle);
+        legs.forEach((leg,index)=>{
+          const hip=[],knee=[],foot=[];
+          [0,.25,.5,.75,1].forEach(q=>{
+            const wave=Math.sin(q*Math.PI*2+leg.phase);
+            const lift=Math.max(0,-wave);
+            hip.push(wave*amplitude,0,0);knee.push(lift*kneeAmplitude,0,0);foot.push(-lift*kneeAmplitude*.45,0,0);
+          });
+          tracks.push(makeVectorTrack('hip-pivot-'+index,'rotation',times,hip));
+          tracks.push(makeVectorTrack('knee-pivot-'+index,'rotation',times,knee));
+          tracks.push(makeVectorTrack('ankle-pivot-'+index,'rotation',times,foot));
+        });
+        const bodyValues=[];
+        [0,.25,.5,.75,1].forEach(q=>bodyValues.push(0,1.08+Math.abs(Math.sin(q*Math.PI*4))*bob,0));
+        tracks.push(makeVectorTrack('body','position',times,bodyValues));
+        clips.push(new THREE.AnimationClip(name,cycle,tracks));
+      };
+      gaitClip('Walk',1.05,.43,.55,.035);
+      gaitClip('Run',.58,.68,.9,.085);
+      const idleTimes=[0,.5,1,1.5,2],idleBody=[];
+      idleTimes.forEach(q=>idleBody.push(0,1.08+Math.sin(q*Math.PI)*.022,0));
+      clips.push(new THREE.AnimationClip('Idle',2,[makeVectorTrack('body','position',idleTimes,idleBody)]));
+      const jumpTimes=[0,.18,.42,.68,1,1.25];
+      const jumpValues=[0,1.08,0, 0,1.01,0, 0,1.76,0, 0,1.08,0, 0,1.08,0, 0,1.08,0];
+      clips.push(new THREE.AnimationClip('Jump',1.25,[makeVectorTrack('body','position',jumpTimes,jumpValues)]));
+      return clips;
+    }
+    async function exportAnimatedGlb(){
+      const button=document.querySelector('#export-glb'),status=document.querySelector('#export-status');
+      button.disabled=true;status.textContent='Preparing animated GLB…';
+      try{
+        const exporter=new GLTFExporter(),clips=createExportClips();
+        const result=await new Promise((resolve,reject)=>exporter.parse(mascot,resolve,reject,{binary:true,animations:clips,onlyVisible:true,trs:true}));
+        const blob=new Blob([result],{type:'model/gltf-binary'}),url=URL.createObjectURL(blob);
+        const link=document.createElement('a');link.href=url;link.download='bodi-animated-rig.glb';link.click();
+        URL.revokeObjectURL(url);
+        status.textContent='GLB exported with Idle, Walk, Run and Jump clips.';
+      }catch(error){
+        console.error('Bodi GLB export failed:',error);status.textContent='GLB export failed. Check the browser console and try again.';
+      }finally{button.disabled=false;}
+    }
     function animateMotion(dt){
       const t=elapsed,reduced=reducedToggle.checked;
       const active=motion==='run'||motion==='walk';
@@ -229,6 +279,7 @@
     try{
       THREE=await import('three');
       const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+      ({GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js'));
       scene=new THREE.Scene();scene.background=new THREE.Color('#f7edf4');
       camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(3.5,2.55,6.4);
       renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -248,6 +299,7 @@
       if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
       resize();
       document.querySelector('#reset-camera').addEventListener('click',()=>{camera.position.set(3.5,2.55,6.4);controls.target.set(0,1.38,0);controls.update();});
+      document.querySelector('#export-glb').addEventListener('click',exportAnimatedGlb);
       autoRotateToggle.addEventListener('change',()=>{controls.autoRotate=autoRotateToggle.checked&&!reducedToggle.checked;});
       const clock=new THREE.Clock();
       let rafId=0;
