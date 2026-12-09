@@ -30,9 +30,27 @@ try {
   await assert.equal(await page.locator('[data-state="idle"]').getAttribute('aria-pressed'), 'true');
   await page.locator('#reset-camera').click();
 
-  await page.screenshot({ path: 'bodi-3d-preview.png', fullPage: true });
+  const canvasLabel = await page.locator('#stage canvas').getAttribute('aria-label');
+  assert.match(canvasLabel || '', /three-dimensional model of Bodi/i, 'Canvas should have an accessible description');
+  await page.screenshot({ path: 'bodi-3d-preview-desktop.png', fullPage: true });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(250);
+  const mobileLayout = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    document: document.documentElement.scrollWidth,
+    canvasWidth: document.querySelector('#stage canvas')?.getBoundingClientRect().width || 0,
+    controlsVisible: [...document.querySelectorAll('[data-state]')].every(button => button.getBoundingClientRect().width > 0)
+  }));
+  assert.ok(mobileLayout.document <= mobileLayout.viewport, 'Mobile preview should not overflow horizontally');
+  assert.ok(mobileLayout.canvasWidth > 0, '3D canvas should remain visible on mobile');
+  assert.equal(mobileLayout.controlsVisible, true, 'All motion controls should remain visible on mobile');
+  await page.locator('[data-state="walk"]').click();
+  await assert.equal(await page.locator('[data-state="walk"]').getAttribute('aria-pressed'), 'true');
+  await page.screenshot({ path: 'bodi-3d-preview-mobile.png', fullPage: true });
+
   assert.deepEqual(pageErrors, [], 'Page should not emit uncaught JavaScript errors');
-  console.log('PASS: WebGL renderer, canvas, motion controls, reduced motion, camera reset and no uncaught page errors.');
+  console.log('PASS: WebGL renderer, motion states, reduced motion, camera reset, accessible canvas label, desktop/mobile layout and no uncaught page errors.');
 } finally {
   await browser.close();
 }
