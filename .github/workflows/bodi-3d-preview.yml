@@ -13,6 +13,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: bodi-3d-preview-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   browser-preview:
     runs-on: ubuntu-latest
