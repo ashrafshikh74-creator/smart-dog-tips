@@ -1,0 +1,61 @@
+name: Bodi Production Rig Build
+
+on:
+  push:
+    branches:
+      - experiment/bodi-3d-character-lab
+    paths:
+      - 'scripts/3d/build_bodi_rig.py'
+      - '.github/workflows/bodi-3d-rig-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bodi-rig-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-rig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+      - name: Build armature-skinned Bodi GLB
+        run: |
+          mkdir -p artifacts
+          blender --background --python scripts/3d/build_bodi_rig.py -- --output artifacts/bodi-production-rig.glb
+      - name: Validate GLB skin and animation payload
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          path = "artifacts/bodi-production-rig.glb"
+          data = open(path, "rb").read()
+          assert data[:4] == b"glTF", "Missing GLB magic"
+          version, total = struct.unpack_from("<II", data, 4)
+          assert version == 2 and total == len(data), "Invalid GLB header or length"
+          chunk_len, chunk_type = struct.unpack_from("<II", data, 12)
+          assert chunk_type == 0x4E4F534A, "Missing JSON chunk"
+          doc = json.loads(data[20:20+chunk_len].decode("utf-8"))
+          assert doc.get("skins"), "GLB has no skin definition"
+          assert doc.get("animations") and len(doc["animations"]) >= 4, "Expected four animation clips"
+          assert any("Bodi_SkinnedMesh" in n.get("name", "") for n in doc.get("nodes", [])), "Skinned mesh node missing"
+          assert any("Bodi_Armature" in n.get("name", "") for n in doc.get("nodes", [])), "Armature node missing"
+          assert len(doc["skins"][0].get("joints", [])) >= 15, "Expected articulated skeleton joints"
+          print("PASS: GLB v2, skinned mesh, armature, articulated joints and four or more animation clips")
+          print("Animations:", [a.get("name") for a in doc["animations"]])
+          print("Bytes:", len(data))
+          PY
+      - name: Upload production rig artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bodi-production-rig
+          path: artifacts/bodi-production-rig.glb
+          retention-days: 14
