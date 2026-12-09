@@ -39,6 +39,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bodi-3d-preview
-          path: bodi-3d-preview.png
+          path: |
+            bodi-3d-preview-desktop.png
+            bodi-3d-preview-mobile.png
           if-no-files-found: ignore
           retention-days: 7
