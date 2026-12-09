@@ -19,7 +19,18 @@ try {
   assert.match(status, /Ready/, 'Three.js renderer should initialize');
   await page.locator('#stage canvas').waitFor({ state: 'visible', timeout: 10000 });
 
-  for (const state of ['walk', 'run', 'jump', 'idle']) {
+  assert.equal(await page.locator('#engine-status').getAttribute('data-rig'), 'articulated-mesh-hierarchy',
+    'Bodi should expose the articulated leg hierarchy');
+  await page.locator('[data-state="walk"]').click();
+  await page.waitForTimeout(320);
+  const rigState = await page.evaluate(() => window.__bodiMotionDebug?.());
+  assert.equal(rigState?.legs?.length, 4, 'Bodi should have four articulated legs');
+  assert.ok(rigState.legs.every(leg => Number.isFinite(leg.hip) && Number.isFinite(leg.knee) && Number.isFinite(leg.foot)),
+    'Hip, knee and ankle pivots should expose valid rotations');
+  assert.ok(rigState.legs.some(leg => Math.abs(leg.hip) > 0.01 || Math.abs(leg.knee) > 0.01),
+    'Walk state should animate articulated leg pivots');
+
+  for (const state of ['run', 'jump', 'idle']) {
     const button = page.locator(`[data-state="${state}"]`);
     await button.click();
     await assert.equal(await button.getAttribute('aria-pressed'), 'true');
