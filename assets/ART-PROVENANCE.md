@@ -6,7 +6,8 @@
 - Original output: 1536×1024 PNG, RGB.
 - Review derivative: 1536×1024 JPEG, quality 88, opaque background.
 - Depicts proposed concepts for بودى، لولى، بيردى.
-- Status: concept-review only; owner approval pending.
+- Status: historical concept-review reference; not a production asset and not the source of the official character canon.
+- The official character canon is documented in `assets/characters/CHARACTER-BIBLE-v1.md` and follows owner-supplied references shared 2026-11-26.
 - Restrictions: do not represent this composite as three isolated transparent production sprites. Do not crop and ship without visual review, edge cleanup and page-context testing.
 
 ## Existing adventure world illustration
