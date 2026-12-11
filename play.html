@@ -53,7 +53,8 @@ body{background-color:var(--cream);background-image:linear-gradient(rgba(23,45,5
 @keyframes birdy-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 .birdy-guide strong{display:block;font-size:19px;color:#174d4b}
 .birdy-guide p{margin:2px 0 0;color:#405e65;font-size:15px}
-@media(prefers-reduced-motion:reduce){.birdy-guide img{animation:none}}\n@media(max-width:560px){.birdy-guide{gap:10px;padding:12px}.birdy-guide img{width:72px;height:72px}.birdy-guide p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.birdy-guide img{animation:none}}
+@media(max-width:560px){.birdy-guide{gap:10px;padding:12px}.birdy-guide img{width:72px;height:72px}.birdy-guide p{font-size:13px}}
 
 
 /* MOTION PASS 02 — guide reacts to play, not constantly */
@@ -208,7 +209,7 @@ document.querySelectorAll("#surprise-choices .mystery-box").forEach(btn=>btn.add
  });
  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
-</script>\n
+</script>
 
 
 <script src="assets/js/pawtint-motion-controller.js" defer></script></body></html>
