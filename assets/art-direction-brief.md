@@ -1,6 +1,6 @@
 # PawTint World — Art Direction Brief
-Version: 1.0 (concept lock candidate)
-Status: Mascot concept sheet generated; owner approval pending. Not yet production-approved.
+Version: 1.1
+Status: The official character canon is defined by `assets/characters/CHARACTER-BIBLE-v1.md`, based on owner-supplied references shared 2026-11-26. The 2026-11-18 generated mascot sheet is a historical concept reference only, not a production sprite or the source of truth.
 
 ## Product and visual intent
 PawTint World is an interactive discovery world for cat and dog lovers. Art direction combines the project's Field Atlas / naturalist-journal identity with warm, expressive 2.5D cartoon characters. The world should feel like a little illustrated adventure archive—not a generic pet-store template.
