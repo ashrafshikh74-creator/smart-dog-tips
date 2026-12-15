@@ -1,0 +1,142 @@
+/* PawTint Magic UI visual layer — character cast
+   CSS-only effects; preserves the official Bodi, Loli and Birdy SVG artwork. */
+:root {
+  --pt-beam-angle: 0deg;
+}
+@property --pt-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.mascot-cast {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255, 225, 138, .34), transparent 26%),
+    radial-gradient(circle at 88% 78%, rgba(190, 151, 218, .24), transparent 30%),
+    linear-gradient(135deg, #fff8e9, #f7eafa 52%, #e9f5ee);
+}
+.mascot-cast::before,
+.mascot-cast::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.mascot-cast::before {
+  width: 320px;
+  height: 320px;
+  inset-block-start: -190px;
+  inset-inline-end: -90px;
+  border: 1px dashed rgba(91, 65, 117, .18);
+  border-radius: 50%;
+}
+.mascot-cast::after {
+  width: 240px;
+  height: 240px;
+  inset-block-end: -150px;
+  inset-inline-start: -70px;
+  border: 1px dashed rgba(91, 65, 117, .16);
+  border-radius: 50%;
+}
+.mascot-cast .cast-head {
+  position: relative;
+}
+.mascot-cast .cast-head h2 {
+  text-wrap: balance;
+}
+.mascot-grid {
+  align-items: stretch;
+  perspective: 1000px;
+}
+.mascot-card {
+  --pt-card-glow: rgba(232, 174, 204, .25);
+  position: relative;
+  isolation: isolate;
+  transform: translateY(0);
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease;
+  box-shadow: 5px 6px 0 #e6a9c6, 0 14px 32px rgba(64, 43, 83, .08);
+}
+.mascot-card:nth-child(2) { --pt-card-glow: rgba(198, 158, 225, .28); }
+.mascot-card:nth-child(3) { --pt-card-glow: rgba(143, 205, 180, .3); }
+.mascot-card::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--pt-beam-angle), transparent 0 69%, #f4d36e 76%, #d78ac0 84%, #9bd6bd 90%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .82;
+  pointer-events: none;
+  animation: pt-border-beam 7s linear infinite;
+}
+.mascot-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 180px;
+  height: 180px;
+  inset-block-start: -105px;
+  inset-inline-end: -85px;
+  border-radius: 50%;
+  background: var(--pt-card-glow);
+  filter: blur(16px);
+  pointer-events: none;
+}
+@keyframes pt-border-beam {
+  to { --pt-beam-angle: 360deg; }
+}
+@keyframes pt-mascot-float {
+  0%, 100% { transform: translateY(0) rotate(-.5deg); }
+  50% { transform: translateY(-5px) rotate(.5deg); }
+}
+.mascot-card img {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 9px 9px rgba(55, 39, 72, .12));
+  animation: pt-mascot-float 4.8s ease-in-out infinite;
+}
+.mascot-card:nth-child(2) img { animation-delay: -.9s; }
+.mascot-card:nth-child(3) img { animation-delay: -1.8s; }
+.mascot-card h3,
+.mascot-card p,
+.mascot-card .mascot-role {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mascot-card:hover {
+    transform: translateY(-8px) rotateX(1deg);
+    box-shadow: 7px 10px 0 #d8b5e8, 0 22px 42px rgba(64, 43, 83, .13);
+  }
+  .mascot-card:nth-child(3):hover {
+    box-shadow: 7px 10px 0 #a9d8c7, 0 22px 42px rgba(64, 43, 83, .13);
+  }
+}
+@media (max-width: 680px) {
+  .mascot-cast .cast-head { margin-bottom: 20px; }
+  .mascot-grid { gap: 16px; }
+  .mascot-card {
+    min-height: 142px;
+    box-shadow: 4px 5px 0 #e6a9c6, 0 10px 24px rgba(64, 43, 83, .07);
+  }
+  .mascot-card::before { opacity: .68; }
+  .mascot-card img {
+    width: 112px;
+    height: 125px;
+    animation-duration: 5.8s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-card,
+  .mascot-card img {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mascot-card::before { animation: none !important; }
+}
