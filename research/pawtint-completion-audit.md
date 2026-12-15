@@ -204,3 +204,15 @@ Static source review of the 18 public HTML pages, sitemap, robots file, assets t
 - Updated `contact.html` on this release-preparation branch to remove the obsolete statement that the address is only proposed and must be created. The page now retains a privacy reminder not to email passwords, financial details or sensitive medical information.
 - The privacy page still requires the owner's public/legal operator name and final approval. Do not invent a legal name.
 - No production deployment, merge to `main`, or DNS change was performed.
+
+
+## Owner clarification and release preparation — 2026-12-15
+
+- The owner confirmed PawTint World is an independent entertainment project and that there is no registered legal company name to publish.
+- Public-facing copy uses **PawTint World** as the project/site name only. It does not claim that PawTint World is a registered company or legal entity, and no fictitious company/operator name has been added.
+- Updated `privacy.html` to describe the project, current local-storage behavior of PawTint ID, the informational/entertainment purpose of tools, external links, and the contact route. Removed the old pre-launch note demanding a company name.
+- `contact.html` already reflects the owner-confirmed forwarding address `hello@pawtint.store`; the owner previously reported a test message reached Gmail but was classified as Spam. Treat inbox placement as an operational follow-up, not as an unconfigured address.
+- Historical audit entries above describe the state at their respective dates. In particular, earlier statements that a legal company name must be supplied are superseded by this owner clarification. Do not invent a company name.
+- No new analytics, advertising, tracking, user accounts, backend services, or affiliate purchase links were introduced.
+- This update is staged on `release-prep-accessibility-2026-11-30` only. No merge to `main`, production deployment, or DNS change was performed.
+- Final candidate accessibility and route checks remain to be run once at the end of release preparation. Prior static preflight and historical browser QA evidence are not a substitute for checks against the final candidate.
